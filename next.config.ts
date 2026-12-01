@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/mint-condition",
+        destination:
+          "https://chromewebstore.google.com/detail/einkjpadmpkeaifhbbhiidohjmfdllip?utm_source=item-share-cb",
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       // Spotify album art
