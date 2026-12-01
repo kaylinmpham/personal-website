@@ -59,5 +59,5 @@ site/
 │ ├── goodreads.ts — RSS parse via fast-xml-parser + Open Library fallback
 │ └── utils.ts — cn() helper, formatDuration()
 ├── types/index.ts — NowPlayingResponse, Book, ExperienceItem
-├── next.config.ts — image domains (Spotify CDN, Goodreads, Open Library)
+├── next.config.ts — image domains and /mint-condition Chrome Web Store redirect
 └── .env.local.example — setup instructions for Spotify + Goodreads

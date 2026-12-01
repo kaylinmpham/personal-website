@@ -192,6 +192,27 @@ img {
   filter: brightness(1.035);
 }
 
+.home-section-choice .home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.home-section-arrow {
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.home-section-choice:hover .home-section-arrow,
+.home-section-choice:focus-visible .home-section-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
 .home-page-toolbar {
   position: sticky;
   top: 0;
@@ -256,6 +277,11 @@ img {
   line-height: 1.2;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.home-page-title {
+  margin: 0;
+  cursor: default;
 }
 
 .home-close-button {
@@ -1190,6 +1216,11 @@ a.exp-company:hover {
   color: var(--color-subtle);
 }
 
+.home-tile-contact .home-eyebrow,
+.home-section-choice .home-copy {
+  font-size: 12px;
+}
+
 .home-tile-link {
   display: inline-flex;
   align-items: center;
@@ -1398,6 +1429,11 @@ a.exp-company:hover {
   .home-eyebrow {
     font-size: 8px;
   }
+  .home-section-choice .home-eyebrow,
+  .home-tile-contact .home-eyebrow,
+  .home-section-choice .home-copy {
+    font-size: 10px;
+  }
   .home-copy {
     font-size: 10px;
   }
@@ -1431,6 +1467,7 @@ a.exp-company:hover {
   .exp-toggle,
   .exp-role,
   .home-section-choice,
+  .home-section-arrow,
   .home-back-button svg,
   .home-close-button svg,
   .work-study-label,

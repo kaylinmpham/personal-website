@@ -43,7 +43,7 @@ const SECTIONS = [
     id: "experience",
     label: "Professional Experience",
     title: "From Figma to production.",
-    copy: "With three years in UX, product design, and full-stack engineering, I’ve built accessible interfaces and maintained design systems. I enjoy bringing design and engineering closer to make thoughtful products easier to bring to life.",
+    copy: "With three years in UX, product design, and full-stack engineering, I’ve built accessible interfaces and maintained design systems. I enjoy bringing design and engineering closer together.",
     className: "home-tile-experience",
   },
   {
@@ -114,7 +114,10 @@ function SectionPicker({ onSelect }: { onSelect: (id: string) => void }) {
           onClick={() => onSelect(section.id)}
           aria-label={`Open ${section.label}`}
         >
-          <span className="home-eyebrow">{section.label}</span>
+          <span className="home-eyebrow">
+            {section.label}
+            <ArrowUpRight className="home-section-arrow" size={16} aria-hidden="true" />
+          </span>
           {section.images && (
             <span className="home-work-images">
               {section.images.map((image) => (
@@ -180,17 +183,19 @@ function SectionPage({
       }`}
     >
       <div className="home-page-toolbar">
-        <button
-          type="button"
-          className="home-back-button"
-          onClick={onBack}
-          aria-label={
-            caseStudyTitle ? "Back to My Work" : "Back to all sections"
-          }
-        >
-          <ArrowLeft size={20} aria-hidden="true" />
-          {pageTitle}
-        </button>
+        {caseStudyTitle ? (
+          <button
+            type="button"
+            className="home-back-button"
+            onClick={onBack}
+            aria-label="Back to My Work"
+          >
+            <ArrowLeft size={20} aria-hidden="true" />
+            {pageTitle}
+          </button>
+        ) : (
+          <p className="home-back-button home-page-title">{pageTitle}</p>
+        )}
         <button
           type="button"
           className="home-close-button"
